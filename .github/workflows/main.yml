@@ -23,6 +23,8 @@ jobs:
 
       - name: Validate prepared Greek translation batch
         run: python3 tools/validate_greek_batch.py
+      - name: Audit standard font capacity for Greek glyphs
+        run: python3 tools/greek_font_inventory.py
 
       - name: Checkout rgbds
         uses: actions/checkout@v7
