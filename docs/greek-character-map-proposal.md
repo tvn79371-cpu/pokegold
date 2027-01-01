@@ -23,7 +23,7 @@ The Greek uppercase forms that can share the existing Latin uppercase tile witho
 | Υ | Y |
 | Χ | X |
 
-This leaves 10 distinct uppercase glyphs and 24 lowercase glyphs (including final sigma), for 34 new base glyph designs. The English Latin mappings remain unchanged, so Pokémon species names continue to render in English.
+This leaves 10 distinct uppercase glyphs and 25 lowercase glyphs (including final sigma), for 35 new base glyph designs. The English Latin mappings remain unchanged, so Pokémon species names continue to render in English.
 
 The standard font has 24 unassigned tile IDs and six German-letter tile IDs with no occurrences in the scanned data/text literals. The extra font has 14 explicitly unused tiles in the loaded $63-$78 range. These are candidate locations, not yet approved assignments: the German slots and extra-font slots require compatibility checks across all relevant screens.
 
