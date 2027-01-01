@@ -42,7 +42,7 @@ This avoids allocating a separate full-size font tile for every accented vowel. 
 
 ## Capacity estimate
 
-- 34 distinct Greek base glyph designs after Latin-lookalike sharing.
+- 35 distinct Greek base glyph designs after Latin-lookalike sharing.
 - 24 unassigned standard-font tiles plus six currently unused German-letter tiles provide 30 standard-font candidates.
 - 14 explicitly unused extra-font tiles are additional candidates where that font is loaded.
 - Two or three small accent-marker tiles can cover tonos and dialytika variants, subject to runtime and layout tests.
