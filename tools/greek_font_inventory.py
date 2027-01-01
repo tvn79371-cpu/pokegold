@@ -43,7 +43,7 @@ def main() -> None:
     extra_section = source[extra_start:extra_end]
     extra_unused = []
     for line in extra_section.splitlines():
-        if "; unused" not in line:
+        if "unused" not in line:
             continue
         match = re.search(r'charmap\s+"([^"]+)",\s*\$([0-9a-fA-F]{2})', line)
         if match is None:
