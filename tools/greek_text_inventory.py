@@ -30,7 +30,7 @@ def extract(path: Path, root: Path):
             label = match.group(1)
         match = TEXT_LINE.match(line)
         if match:
-            yield root.as_posix(), path.relative_to(root).as_posix(), number, label, match.group(1)
+            yield path.relative_to(root).as_posix(), number, label, match.group(1)
 
 
 def main():
@@ -39,10 +39,10 @@ def main():
     args = parser.parse_args()
     root = args.root.resolve()
     writer = csv.writer(__import__("sys").stdout, delimiter="\t", lineterminator="\n")
-    writer.writerow(("root", "file", "line", "label", "text"))
+    writer.writerow(("file", "line", "label", "text"))
     for path in source_files(root):
         for record in extract(path, root):
-            writer.writerow(record[1:])
+            writer.writerow(record)
 
 
 if __name__ == "__main__":
