@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 TSV = ROOT / "docs" / "greek-first-batch.tsv"
 EXPECTED = ["label", "source_file", "english", "greek", "status"]
 PLACEHOLDER = re.compile(r"@|\([^)]*\)")
-LABEL = re.compile(r"(?m)^([A-Za-z_][A-Za-z0-9_]*)::[ \t]*$")
+LABEL = re.compile(r"(?m)^([A-Za-z_][A-Za-z0-9_]*)::[ \t]*(?:;.*)?$")
 
 
 def fail(message: str) -> None:
