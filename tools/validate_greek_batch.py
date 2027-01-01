@@ -15,8 +15,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 TSV = ROOT / "docs" / "greek-first-batch.tsv"
 EXPECTED = ["label", "source_file", "english", "greek", "status"]
-PLACEHOLDER = re.compile(r"@|\\([^)]*\\)")
-LABEL = re.compile(r"(?m)^([A-Za-z_][A-Za-z0-9_]*):\\s*$")
+PLACEHOLDER = re.compile(r"@|\([^)]*\)")
+LABEL = re.compile(r"(?m)^([A-Za-z_][A-Za-z0-9_]*)::[ \t]*$")
 
 
 def fail(message: str) -> None:
@@ -26,7 +26,7 @@ def fail(message: str) -> None:
 
 def main() -> None:
     with TSV.open(encoding="utf-8", newline="") as stream:
-        reader = csv.DictReader(stream, delimiter="\\t")
+        reader = csv.DictReader(stream, delimiter="\t")
         if reader.fieldnames != EXPECTED:
             fail(f"unexpected TSV columns: {reader.fieldnames!r}")
         rows = list(reader)
