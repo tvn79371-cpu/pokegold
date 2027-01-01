@@ -1,19 +1,19 @@
 label	source_file	english	greek	status
-_FruitBearingTreeText	data/text/common_1.asm	It's a fruit-bearing tree.	Είναι ένα δέντρο που δίνει καρπούς.	prepared-not-integrated
-_HeyItsFruitText	data/text/common_1.asm	Hey! It's @\n(text_ram wStringBuffer3)\n!	Γεια! Είναι @\n(text_ram wStringBuffer3)\n!	prepared-not-integrated
-_ObtainedFruitText	data/text/common_1.asm	Obtained @\n(text_ram wStringBuffer3)\n!	Πήρες @\n(text_ram wStringBuffer3)\n!	prepared-not-integrated
-_FruitPackIsFullText	data/text/common_1.asm	But the PACK is full…	Όμως η ΤΣΑΝΤΑ είναι γεμάτη…	prepared-not-integrated
-_NothingHereText	data/text/common_1.asm	There's nothing here…	Δεν υπάρχει τίποτα εδώ…	prepared-not-integrated
-_RecoveredSomeHPText	data/text/common_1.asm	@ (text_ram wStringBuffer1) recovered @ (text_decimal wCurHPAnimDeltaHP, 2, 3) HP!	Το @ (text_ram wStringBuffer1) ανέκτησε @ (text_decimal wCurHPAnimDeltaHP, 2, 3) HP!	prepared-not-integrated
-_CuredOfPoisonText	data/text/common_1.asm	@ (text_ram wStringBuffer1)'s cured of poison.	Το @ (text_ram wStringBuffer1) θεραπεύτηκε από δηλητηρίαση.	prepared-not-integrated
-_RidOfParalysisText	data/text/common_1.asm	@ (text_ram wStringBuffer1)'s rid of paralysis.	Το @ (text_ram wStringBuffer1) δεν είναι πια παράλυτο.	prepared-not-integrated
-_BurnWasHealedText	data/text/common_1.asm	@ (text_ram wStringBuffer1)'s burn was healed.	Το έγκαυμα του @ (text_ram wStringBuffer1) θεραπεύτηκε.	prepared-not-integrated
-_WasDefrostedText	data/text/common_1.asm	@ (text_ram wStringBuffer1) was defrosted.	Το @ (text_ram wStringBuffer1) ξεπάγωσε.	prepared-not-integrated
-_WokeUpText	data/text/common_1.asm	@ (text_ram wStringBuffer1) woke up.	Το @ (text_ram wStringBuffer1) ξύπνησε.	prepared-not-integrated
-_HealthReturnedText	data/text/common_1.asm	@ (text_ram wStringBuffer1)'s health returned.	Η υγεία του @ (text_ram wStringBuffer1) αποκαταστάθηκε.	prepared-not-integrated
-_RevitalizedText	data/text/common_1.asm	@ (text_ram wStringBuffer1) is revitalized.	Το @ (text_ram wStringBuffer1) αναζωογονήθηκε.	prepared-not-integrated
-_GrewToLevelText	data/text/common_1.asm	@ (text_ram wStringBuffer1) grew to level @ (text_decimal wCurPartyLevel, 1, 3)!	Το @ (text_ram wStringBuffer1) ανέβηκε στο επίπεδο @ (text_decimal wCurPartyLevel, 1, 3)!	prepared-not-integrated
+_FruitBearingTreeText	data/text/common_1.asm	It's a fruit-bearing tree.	Είναι ένα δέντρο\nπου δίνει καρπούς.	prepared-not-integrated
+_HeyItsFruitText	data/text/common_1.asm	Hey! It's @\n(text_ram wStringBuffer3)\n!	Γεια! Είναι\n@\n(text_ram wStringBuffer3)\n!	prepared-not-integrated
+_ObtainedFruitText	data/text/common_1.asm	Obtained @\n(text_ram wStringBuffer3)\n!	Πήρες\n@\n(text_ram wStringBuffer3)\n!	prepared-not-integrated
+_FruitPackIsFullText	data/text/common_1.asm	But the PACK is full…	Όμως η ΤΣΑΝΤΑ\nείναι γεμάτη…	prepared-not-integrated
+_NothingHereText	data/text/common_1.asm	There's nothing here…	Δεν υπάρχει\nτίποτα εδώ…	prepared-not-integrated
+_RecoveredSomeHPText	data/text/common_1.asm	@ (text_ram wStringBuffer1) recovered @ (text_decimal wCurHPAnimDeltaHP, 2, 3) HP!	@ (text_ram wStringBuffer1)\nανέκτησε @ (text_decimal wCurHPAnimDeltaHP, 2, 3) HP!	prepared-not-integrated
+_CuredOfPoisonText	data/text/common_1.asm	@ (text_ram wStringBuffer1)'s cured of poison.	@ (text_ram wStringBuffer1)\nθεραπεύτηκε από\nδηλητηρίαση.	prepared-not-integrated
+_RidOfParalysisText	data/text/common_1.asm	@ (text_ram wStringBuffer1)'s rid of paralysis.	@ (text_ram wStringBuffer1)\nδεν είναι πια\nπαράλυτο.	prepared-not-integrated
+_BurnWasHealedText	data/text/common_1.asm	@ (text_ram wStringBuffer1)'s burn was healed.	@ (text_ram wStringBuffer1)\nθεραπεύτηκε το\nέγκαυμα.	prepared-not-integrated
+_WasDefrostedText	data/text/common_1.asm	@ (text_ram wStringBuffer1) was defrosted.	@ (text_ram wStringBuffer1)\nξεπάγωσε.	prepared-not-integrated
+_WokeUpText	data/text/common_1.asm	@ (text_ram wStringBuffer1) woke up.	@ (text_ram wStringBuffer1)\nξύπνησε.	prepared-not-integrated
+_HealthReturnedText	data/text/common_1.asm	@ (text_ram wStringBuffer1)'s health returned.	@ (text_ram wStringBuffer1)\nΗ υγεία του\nαποκαταστάθηκε.	prepared-not-integrated
+_RevitalizedText	data/text/common_1.asm	@ (text_ram wStringBuffer1) is revitalized.	@ (text_ram wStringBuffer1)\nαναζωογονήθηκε.	prepared-not-integrated
+_GrewToLevelText	data/text/common_1.asm	@ (text_ram wStringBuffer1) grew to level @ (text_decimal wCurPartyLevel, 1, 3)!	@ (text_ram wStringBuffer1)\nανέβηκε στο\nεπίπεδο @ (text_decimal wCurPartyLevel, 1, 3)!	prepared-not-integrated
 _OakTimeWhatTimeIsItText	data/text/common_1.asm	What time is it?	Τι ώρα είναι;	prepared-not-integrated
-_YouCanHaveThisText	data/text/common_1.asm	You can have this.	Μπορείς να το πάρεις.	prepared-not-integrated
-_TheBoxIsFullText	data/text/common_1.asm	The BOX is full!	Το ΚΟΥΤΙ είναι γεμάτο!	prepared-not-integrated
+_YouCanHaveThisText	data/text/common_1.asm	You can have this.	Μπορείς να το\nπάρεις.	prepared-not-integrated
+_TheBoxIsFullText	data/text/common_1.asm	The BOX is full!	Το ΚΟΥΤΙ είναι\nγεμάτο!	prepared-not-integrated
 _IsThisOKText	data/text/common_1.asm	Is this OK?	Είναι εντάξει;	prepared-not-integrated
