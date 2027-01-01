@@ -13,7 +13,7 @@
 
 ## Consequence
 
-A Greek charmap can use the 26 unassigned standard-font slots without immediately displacing an existing standard-font mapping. The six German-letter slots are additional candidates because none of those glyphs appears in the scanned game text literals; repurposing them would still require checking all non-text code and the German charmap's intended compatibility. Together these provide up to 30 candidate standard-font slots (24 gaps plus six unused German-letter mappings), not a complete standalone mapping for every Greek uppercase, lowercase, tonos, and diaeresis form. Reusing Latin-shaped uppercase glyphs and/or designing a compact accent strategy must be evaluated before changing the map.
+A Greek charmap can use the 24 unassigned standard-font slots without immediately displacing an existing standard-font mapping. The six German-letter slots are additional candidates because none of those glyphs appears in the scanned game text literals; repurposing them would still require checking all non-text code and the German charmap's intended compatibility. Together these provide up to 30 candidate standard-font slots (24 gaps plus six unused German-letter mappings), not a complete standalone mapping for every Greek uppercase, lowercase, tonos, and diaeresis form. Reusing Latin-shaped uppercase glyphs and/or designing a compact accent strategy must be evaluated before changing the map.
 
 The unused German-letter slots and the apostrophe-contraction slots are not assumed to be free: their use in source text must be audited before any reassignment. The extra-font and battle-font ranges are also context-dependent and are not treated as general-purpose capacity.
 
@@ -31,4 +31,4 @@ This document is an implementation audit, not a claim that Greek glyphs have bee
 
 The existing text renderer recognizes the Japanese dakuten and handakuten codes before ordinary glyph placement. Its `Diacritic` routine places a small diacritic tile one tile row above the current character position. This is a potential foundation for Greek tonos and diaeresis, but it is not yet a working Greek accent implementation: a dedicated encoding/decoder path and tests are needed to avoid affecting Japanese text and to verify line layout and text-box boundaries.
 
-The current extra font has several explicitly unused glyph slots in the range loaded by `_LoadFontsExtra`. Those slots may provide additional base-letter capacity, but they must be checked against every font-loading context before assignment.
+The current extra font has 14 explicitly unused glyph slots in the range loaded by `_LoadFontsExtra` (including unused bold letters and kana placeholders). Those slots may provide additional base-letter capacity, but they must be checked against every font-loading context before assignment.
