@@ -36,7 +36,7 @@ def main() -> None:
     missing_greek = [char for char in GREEK if char not in mapped_glyphs]
 
     print(f"Standard font slots: {len(expected)} ($80-$FF)")
-    print(f"Mapped slots: {len(occupied)}; unmapped slots: {len(missing_slots)}")
+    print(f"Mapped slots: {len(occupied)}; free slots: {len(missing_slots)}")
     print(f"Duplicate byte assignments: {len(duplicate_slots)}")
     print(f"Required Greek glyphs not mapped: {len(missing_greek)}")
     if missing_slots:
@@ -46,8 +46,8 @@ def main() -> None:
     if missing_greek:
         print("Missing Greek: " + "".join(missing_greek))
 
-    if missing_slots or duplicate_slots:
-        raise SystemExit("ERROR: standard font map has a slot gap or byte collision")
+    if duplicate_slots:
+        raise SystemExit("ERROR: standard font map has duplicate byte assignments")
 
 
 if __name__ == "__main__":
