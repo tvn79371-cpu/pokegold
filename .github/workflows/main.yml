@@ -50,6 +50,20 @@ jobs:
           make -j$(nproc)
           .github/checkdiff.sh
 
+      - name: Upload build outputs and localization inventory
+        if: ${{ github.repository_owner != 'pret' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: pokegold-build-and-text-inventory
+          path: |
+            pokegold.gbc
+            pokesilver.gbc
+            pokegold_debug.gbc
+            pokesilver_debug.gbc
+            /tmp/greek-text-inventory.tsv
+          if-no-files-found: error
+          retention-days: 14
+
       - name: Checkout symbols
         if: ${{ github.repository_owner == 'pret' && github.event_name == 'push' }}
         uses: actions/checkout@v7
