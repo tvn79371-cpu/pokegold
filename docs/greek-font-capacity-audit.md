@@ -8,7 +8,7 @@
   $BA-$BF, $C6-$CF, and $D7-$DE. The apparent gaps $E4-$E5 are not free: they are the handakuten and dakuten glyphs used by the Japanese text renderer.
 - The six German-letter mappings occupy $C0-$C5. A source scan of all 953 literal `text` strings in `data/text` found zero uses of Ä, Ö, Ü, ä, ö, or ü. The same scan found 213 uses of the seven apostrophe contraction tokens (`'d`, `'l`, `'m`, `'r`, `'s`, `'t`, `'v`), so those contraction mappings must be preserved unless their source strings are deliberately rewritten.
 - The same scan of `data/maps` found no literal `text` strings.
-- None of the 67 Greek glyphs audited by tools/greek_font_inventory.py currently has a standard-font mapping.
+- The inventory distinguishes 49 base Greek letters (24 uppercase and 25 lowercase, including final sigma) from 20 accented forms that can be composed using marker tiles. Fourteen uppercase forms can reuse visually matching Latin tiles; the remaining 35 base forms need new glyph artwork.
 - The existing English alphabet, digits, punctuation, and the special é glyph must remain usable. Pokémon species names are still required to render in English.
 
 ## Consequence
