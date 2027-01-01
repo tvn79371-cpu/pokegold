@@ -28,7 +28,8 @@ def main() -> None:
     entries = [(glyph, int(byte, 16)) for glyph, byte in ENTRY.findall(section)]
     occupied = {byte for _, byte in entries}
     expected = set(range(0x80, 0x100))
-    missing_slots = sorted(expected - occupied)
+    reserved_diacritics = {0xE4, 0xE5}  # Japanese handakuten and dakuten
+    missing_slots = sorted(expected - occupied - reserved_diacritics)
     duplicate_slots = sorted(
         byte for byte in occupied if sum(1 for _, code in entries if code == byte) > 1
     )
@@ -37,6 +38,7 @@ def main() -> None:
 
     print(f"Standard font slots: {len(expected)} ($80-$FF)")
     print(f"Mapped slots: {len(occupied)}; free slots: {len(missing_slots)}")
+    print("Reserved diacritic slots: " + ", ".join(f"0x{byte:02X}" for byte in sorted(reserved_diacritics)))
     print(f"Duplicate byte assignments: {len(duplicate_slots)}")
     print(f"Required Greek glyphs not mapped: {len(missing_greek)}")
     if missing_slots:
