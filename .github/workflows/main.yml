@@ -20,6 +20,9 @@ jobs:
           python3 tools/greek_text_inventory.py > /tmp/greek-text-inventory.tsv
           test "$(wc -l < /tmp/greek-text-inventory.tsv)" -gt 1
 
+      - name: Validate prepared Greek translation batch
+        run: python3 tools/validate_greek_batch.py
+
       - name: Checkout rgbds
         uses: actions/checkout@v7
         with:
