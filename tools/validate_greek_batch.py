@@ -63,6 +63,29 @@ def main() -> None:
         if label not in checked_sources[source_file]:
             fail(f"line {number} ({label}): label not found in {source_file}")
 
+        source = source_path.read_text(encoding="utf-8")
+        label_match = re.search(
+            rf"(?m)^{re.escape(label)}::[ \\t]*(?:;.*)?$", source
+        )
+        if label_match is None:
+            fail(f"line {number} ({label}): could not locate source block")
+        next_label = re.search(
+            r"(?m)^[A-Za-z_][A-Za-z0-9_]*::[ \\t]*(?:;.*)?$",
+            source[label_match.end():],
+        )
+        block_end = label_match.end() + next_label.start() if next_label else len(source)
+        source_block = source[label_match.start():block_end]
+        source_dynamic = [
+            f"({match.group(1)} {match.group(2).strip()})"
+            for match in SOURCE_DYNAMIC.finditer(source_block)
+        ]
+        english_dynamic = DYNAMIC_TOKEN.findall(english)
+        if source_dynamic != english_dynamic:
+            fail(
+                f"line {number} ({label}): dynamic text commands do not match "
+                f"the source: {source_dynamic!r} != {english_dynamic!r}"
+            )
+
         english_tokens = PLACEHOLDER.findall(english)
         greek_tokens = PLACEHOLDER.findall(greek)
         if english_tokens != greek_tokens:
@@ -70,6 +93,14 @@ def main() -> None:
                 f"line {number} ({label}): runtime placeholders/control markers "
                 f"changed: {english_tokens!r} != {greek_tokens!r}"
             )
+
+        for visual_line in greek.split(r"\\n"):
+            visible = VISIBLE_PLACEHOLDER.sub("", visual_line)
+            if len(visible) > 18:
+                fail(
+                    f"line {number} ({label}): visible Greek line exceeds "
+                    f"18 tiles ({len(visible)}): {visible!r}"
+                )
 
     print(f"Validated {len(rows)} prepared Greek strings; "
           f"{len(seen)} unique labels and all runtime placeholders preserved.")
