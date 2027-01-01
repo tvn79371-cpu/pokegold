@@ -4,8 +4,8 @@
 
 - The standard font loader copies 128 1bpp tiles into VRAM tile IDs $80-$FF.
 - The standard-font section of constants/charmap.asm currently assigns 102 of those byte values.
-- The 26 currently unassigned byte values are:
-  $BA-$BF, $C6-$CF, $D7-$DE, and $E4-$E5.
+- The 24 genuinely unassigned byte values are:
+  $BA-$BF, $C6-$CF, and $D7-$DE. The apparent gaps $E4-$E5 are not free: they are the handakuten and dakuten glyphs used by the Japanese text renderer.
 - The six German-letter mappings occupy $C0-$C5. A source scan of all 953 literal `text` strings in `data/text` found zero uses of Ä, Ö, Ü, ä, ö, or ü. The same scan found 213 uses of the seven apostrophe contraction tokens (`'d`, `'l`, `'m`, `'r`, `'s`, `'t`, `'v`), so those contraction mappings must be preserved unless their source strings are deliberately rewritten.
 - The same scan of `data/maps` found no literal `text` strings.
 - None of the 67 Greek glyphs audited by tools/greek_font_inventory.py currently has a standard-font mapping.
@@ -13,7 +13,7 @@
 
 ## Consequence
 
-A Greek charmap can use the 26 unassigned standard-font slots without immediately displacing an existing standard-font mapping. The six German-letter slots are additional candidates because none of those glyphs appears in the scanned game text literals; repurposing them would still require checking all non-text code and the German charmap's intended compatibility. Together these provide up to 32 candidate standard-font slots, not a complete standalone mapping for every Greek uppercase, lowercase, tonos, and diaeresis form. Reusing Latin-shaped uppercase glyphs and/or designing a compact accent strategy must be evaluated before changing the map.
+A Greek charmap can use the 26 unassigned standard-font slots without immediately displacing an existing standard-font mapping. The six German-letter slots are additional candidates because none of those glyphs appears in the scanned game text literals; repurposing them would still require checking all non-text code and the German charmap's intended compatibility. Together these provide up to 30 candidate standard-font slots (24 gaps plus six unused German-letter mappings), not a complete standalone mapping for every Greek uppercase, lowercase, tonos, and diaeresis form. Reusing Latin-shaped uppercase glyphs and/or designing a compact accent strategy must be evaluated before changing the map.
 
 The unused German-letter slots and the apostrophe-contraction slots are not assumed to be free: their use in source text must be audited before any reassignment. The extra-font and battle-font ranges are also context-dependent and are not treated as general-purpose capacity.
 
@@ -26,3 +26,9 @@ The unused German-letter slots and the apostrophe-contraction slots are not assu
 5. Build with RGBDS and test the ROM in an emulator before integrating the translation batch.
 
 This document is an implementation audit, not a claim that Greek glyphs have been added to the ROM.
+
+## Diacritic rendering opportunity
+
+The existing text renderer recognizes the Japanese dakuten and handakuten codes before ordinary glyph placement. Its `Diacritic` routine places a small diacritic tile one tile row above the current character position. This is a potential foundation for Greek tonos and diaeresis, but it is not yet a working Greek accent implementation: a dedicated encoding/decoder path and tests are needed to avoid affecting Japanese text and to verify line layout and text-box boundaries.
+
+The current extra font has several explicitly unused glyph slots in the range loaded by `_LoadFontsExtra`. Those slots may provide additional base-letter capacity, but they must be checked against every font-loading context before assignment.
