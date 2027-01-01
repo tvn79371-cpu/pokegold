@@ -15,6 +15,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      - name: Inventory literal game text for localization
+        run: |
+          python3 tools/greek_text_inventory.py > /tmp/greek-text-inventory.tsv
+          test "$(wc -l < /tmp/greek-text-inventory.tsv)" -gt 1
+
       - name: Checkout rgbds
         uses: actions/checkout@v7
         with:
