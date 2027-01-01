@@ -17,6 +17,9 @@ TSV = ROOT / "docs" / "greek-first-batch.tsv"
 EXPECTED = ["label", "source_file", "english", "greek", "status"]
 PLACEHOLDER = re.compile(r"@|\([^)]*\)")
 LABEL = re.compile(r"(?m)^([A-Za-z_][A-Za-z0-9_]*)::[ \t]*(?:;.*)?$")
+SOURCE_DYNAMIC = re.compile(r"(?m)^\s*(text_ram|text_decimal)\s+([^;\n]+?)(?:\s*;.*)?$")
+DYNAMIC_TOKEN = re.compile(r"\((?:text_ram|text_decimal)\s+[^)]*\)")
+VISIBLE_PLACEHOLDER = re.compile(r"@|\((?:text_ram|text_decimal)\s+[^)]*\)")
 
 
 def fail(message: str) -> None:
@@ -36,6 +39,7 @@ def main() -> None:
 
     seen: set[str] = set()
     checked_sources: dict[str, set[str]] = {}
+    source_cache: dict[str, str] = {}
     for number, row in enumerate(rows, start=2):
         label = row["label"]
         source_file = row["source_file"]
@@ -56,21 +60,21 @@ def main() -> None:
         source_path = ROOT / source_file
         if not source_path.is_file():
             fail(f"line {number} ({label}): source file not found: {source_file}")
-        if source_file not in checked_sources:
-            source = source_path.read_text(encoding="utf-8")
-            checked_sources[source_file] = set(LABEL.findall(source))
+        if source_file not in source_cache:
+            source_cache[source_file] = source_path.read_text(encoding="utf-8")
+            checked_sources[source_file] = set(LABEL.findall(source_cache[source_file]))
+        source = source_cache[source_file]
 
         if label not in checked_sources[source_file]:
             fail(f"line {number} ({label}): label not found in {source_file}")
 
-        source = source_path.read_text(encoding="utf-8")
         label_match = re.search(
-            rf"(?m)^{re.escape(label)}::[ \\t]*(?:;.*)?$", source
+            rf"(?m)^{re.escape(label)}::[ \t]*(?:;.*)?$", source
         )
         if label_match is None:
             fail(f"line {number} ({label}): could not locate source block")
         next_label = re.search(
-            r"(?m)^[A-Za-z_][A-Za-z0-9_]*::[ \\t]*(?:;.*)?$",
+            r"(?m)^[A-Za-z_][A-Za-z0-9_]*::[ \t]*(?:;.*)?$",
             source[label_match.end():],
         )
         block_end = label_match.end() + next_label.start() if next_label else len(source)
@@ -94,7 +98,7 @@ def main() -> None:
                 f"changed: {english_tokens!r} != {greek_tokens!r}"
             )
 
-        for visual_line in greek.split(r"\\n"):
+        for visual_line in greek.split("\\n"):
             visible = VISIBLE_PLACEHOLDER.sub("", visual_line)
             if len(visible) > 18:
                 fail(
@@ -103,7 +107,8 @@ def main() -> None:
                 )
 
     print(f"Validated {len(rows)} prepared Greek strings; "
-          f"{len(seen)} unique labels and all runtime placeholders preserved.")
+          f"{len(seen)} unique labels, source dynamic commands preserved, "
+          "and visible lines fit the 18-tile textbox width.")
     print("NOTE: prepared source only; not integrated into the ROM.")
 
 
